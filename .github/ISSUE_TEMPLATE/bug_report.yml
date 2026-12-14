@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in FinMax doesn't work.
+labels: [bug, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This issue is public.** Mask card and account numbers (keep the last 4 digits), UPI IDs, phone numbers, emails, names and amounts before you post.
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Platform
+      multiple: true
+      options: [Android, iOS]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App version
+      placeholder: "1.4.0"
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and OS
+      placeholder: "Pixel 7, Android 15 / iPhone 15, iOS 18.2"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Pay with
+        2. Tap ...
+        3. See ...
+  - type: textarea
+    id: message
+    attributes:
+      label: Bank message (if the bug is about parsing)
+      description: Paste the SMS or email text with personal details masked, for example `Rs.1,000 spent on HDFC Bank Card XX1234 at MERCHANT on 01-12-26`.
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Privacy check
+      options:
+        - label: I removed or masked card numbers, UPI IDs, names and other personal details.
+          required: true
